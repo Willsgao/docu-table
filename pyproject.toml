@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "docu-table"
+version = "0.1.0"
+description = "Document table extraction engine — PDF 表格解析核心引擎"
+requires-python = ">=3.11"
+dependencies = [
+    "pdfplumber>=0.10",
+    "numpy>=1.24",
+]
+
+[project.optional-dependencies]
+fitz = ["PyMuPDF>=1.23"]
+sklearn = ["scikit-learn>=1.3"]
+openpyxl = ["openpyxl>=3.1"]
+liteparse = ["liteparse>=2.0"]
+all = [
+    "docu-table[fitz,sklearn,openpyxl,liteparse]",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
